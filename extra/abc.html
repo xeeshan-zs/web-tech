@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Computer Crime and Security</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    .presentation-container {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .slide {
+      width: 90%;
+      max-width: 1200px;
+      height: 85vh;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 60px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      display: none;
+      flex-direction: column;
+      position: relative;
+      overflow-y: auto;
+      animation: slideIn 0.5s ease-out;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .slide-number {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 14px;
+      color: #667eea;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: 48px;
+      color: #2d3748;
+      margin-bottom: 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    h2 {
+      font-size: 36px;
+      color: #667eea;
+      margin-bottom: 30px;
+      border-bottom: 3px solid #667eea;
+      padding-bottom: 10px;
+    }
+
+    h3 {
+      font-size: 24px;
+      color: #764ba2;
+      margin-top: 25px;
+      margin-bottom: 15px;
+    }
+
+    p, li {
+      font-size: 18px;
+      color: #4a5568;
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    ul {
+      margin-left: 30px;
+      margin-top: 15px;
+    }
+
+    li {
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    li::marker {
+      color: #667eea;
+      font-weight: bold;
+    }
+
+    .subtitle {
+      font-size: 24px;
+      color: #718096;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .icon-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .icon-item {
+      background: linear-gradient(135deg, #667eea15, #764ba215);
+      padding: 25px;
+      border-radius: 15px;
+      border-left: 4px solid #667eea;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .icon-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+
+    .icon-item h3 {
+      margin-top: 0;
+      font-size: 20px;
+    }
+
+    .icon-item p {
+      font-size: 16px;
+      margin-bottom: 0;
+    }
+
+    .controls {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 15px;
+      z-index: 1000;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .highlight {
+      background: linear-gradient(135deg, #ffd70015, #ff850015);
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 4px solid #ff8500;
+      margin: 20px 0;
+    }
+
+    .warning-box {
+      background: linear-gradient(135deg, #ff000015, #dc262615);
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 4px solid #dc2626;
+      margin: 20px 0;
+    }
+
+    .title-slide {
+      justify-content: center;
+      text-align: center;
+    }
+
+    .title-slide h1 {
+      font-size: 64px;
+      margin-bottom: 30px;
+    }
+
+    .emoji {
+      font-size: 80px;
+      margin: 30px 0;
+    }
+  </style>
+</head>
+<body>
+<div class="presentation-container">
+  <!-- Slide 1: Title -->
+  <div class="slide active title-slide">
+    <div class="emoji">🔐</div>
+    <h1>Computer Crime and Security</h1>
+    <p class="subtitle">Understanding Digital Threats in the Modern Age</p>
+  </div>
+
+  <!-- Slide 2: What is Computer Crime? -->
+  <div class="slide">
+    <div class="slide-number">2/7</div>
+    <h2>What is Computer Crime?</h2>
+    <p>Computer crime, also known as <strong>cybercrime</strong>, refers to any illegal activity that involves a computer, networked device, or network as either a tool, target, or both.</p>
+
+    <h3>Key Characteristics:</h3>
+    <ul>
+      <li><strong>Digital Nature:</strong> Crimes committed using technology and the internet</li>
+      <li><strong>Borderless:</strong> Can be executed from anywhere in the world</li>
+      <li><strong>Scalable:</strong> Can affect thousands or millions of victims simultaneously</li>
+      <li><strong>Evolving:</strong> Constantly adapting with new technologies</li>
+    </ul>
+
+    <div class="highlight">
+      <strong>Impact:</strong> Computer crimes cost the global economy over $1 trillion annually, affecting individuals, businesses, and governments worldwide.
+    </div>
+  </div>
+
+  <!-- Slide 3: Types of Computer Crime -->
+  <div class="slide">
+    <div class="slide-number">3/7</div>
+    <h2>Common Types of Computer Crime</h2>
+
+    <div class="icon-box">
+      <div class="icon-item">
+        <h3>🦠 Malware Attacks</h3>
+        <p>Viruses, ransomware, spyware, and trojans designed to damage or steal data</p>
+      </div>
+      <div class="icon-item">
+        <h3>🎣 Phishing</h3>
+        <p>Fraudulent attempts to obtain sensitive information through deceptive emails or websites</p>
+      </div>
+      <div class="icon-item">
+        <h3>🔓 Hacking</h3>
+        <p>Unauthorized access to computer systems or networks</p>
+      </div>
+      <div class="icon-item">
+        <h3>🕵️ Identity Theft</h3>
+        <p>Stealing personal information to impersonate victims for financial gain</p>
+      </div>
+      <div class="icon-item">
+        <h3>⚡ DDoS Attacks</h3>
+        <p>Overwhelming systems with traffic to disrupt services</p>
+      </div>
+      <div class="icon-item">
+        <h3>💳 Financial Fraud</h3>
+        <p>Online scams, credit card fraud, and cryptocurrency theft</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 4: Who are Computer Criminals? -->
+  <div class="slide">
+    <div class="slide-number">4/7</div>
+    <h2>Who are Computer Criminals?</h2>
+
+    <h3>1. Hackers</h3>
+    <ul>
+      <li><strong>Black Hat Hackers:</strong> Malicious actors who break into systems for personal gain or to cause harm</li>
+      <li><strong>White Hat Hackers:</strong> Ethical hackers who identify vulnerabilities to improve security</li>
+      <li><strong>Grey Hat Hackers:</strong> Operate in the grey area between ethical and unethical</li>
+    </ul>
+
+    <h3>2. Organized Crime Groups</h3>
+    <p>Sophisticated networks that conduct large-scale cybercrime operations including ransomware, data theft, and financial fraud.</p>
+
+    <h3>3. Nation-State Actors</h3>
+    <p>Government-sponsored groups conducting cyber espionage, infrastructure attacks, and information warfare.</p>
+
+    <h3>4. Insiders</h3>
+    <p>Employees or contractors who misuse their access to steal data or sabotage systems.</p>
+
+    <h3>5. Script Kiddies</h3>
+    <p>Inexperienced individuals using pre-made tools and scripts without deep technical knowledge.</p>
+  </div>
+
+  <!-- Slide 5: Computer Fraud -->
+  <div class="slide">
+    <div class="slide-number">5/7</div>
+    <h2>Computer Fraud</h2>
+
+    <p>Computer fraud involves the deliberate misrepresentation or manipulation of data to gain unauthorized benefits or cause financial loss.</p>
+
+    <h3>Common Types:</h3>
+    <ul>
+      <li><strong>Business Email Compromise (BEC):</strong> Impersonating executives to authorize fraudulent transfers</li>
+      <li><strong>Online Auction Fraud:</strong> Selling non-existent products or misrepresenting items</li>
+      <li><strong>Investment Scams:</strong> Fake cryptocurrency schemes and Ponzi schemes</li>
+      <li><strong>Tech Support Scams:</strong> Pretending to be legitimate support to steal money or data</li>
+      <li><strong>Romance Scams:</strong> Building fake relationships to extract money from victims</li>
+    </ul>
+
+    <div class="warning-box">
+      <strong>Warning Signs:</strong> Urgency pressure, requests for unusual payment methods, too-good-to-be-true offers, poor grammar in official communications, and unsolicited contact.
+    </div>
+  </div>
+
+  <!-- Slide 6: Deep Fakes -->
+  <div class="slide">
+    <div class="slide-number">6/7</div>
+    <h2>Deep Fakes</h2>
+
+    <p>Deep fakes are synthetic media created using artificial intelligence to manipulate or generate visual and audio content with a high degree of realism.</p>
+
+    <h3>How They Work:</h3>
+    <p>Deep learning algorithms analyze thousands of images or audio samples to learn patterns and create convincing fake content that mimics real people.</p>
+
+    <h3>Criminal Applications:</h3>
+    <ul>
+      <li><strong>Identity Fraud:</strong> Creating fake videos for identity verification bypass</li>
+      <li><strong>Financial Scams:</strong> Impersonating executives to authorize fraudulent transactions</li>
+      <li><strong>Misinformation:</strong> Spreading false information and propaganda</li>
+      <li><strong>Blackmail:</strong> Creating compromising fake content to extort victims</li>
+      <li><strong>Political Manipulation:</strong> Undermining trust in public figures and institutions</li>
+    </ul>
+
+    <div class="highlight">
+      <strong>Detection Challenges:</strong> As AI technology improves, deep fakes become increasingly difficult to detect, requiring advanced AI-powered detection tools and digital forensics.
+    </div>
+  </div>
+
+  <!-- Slide 7: Dark Web -->
+  <div class="slide">
+    <div class="slide-number">7/7</div>
+    <h2>The Dark Web</h2>
+
+    <p>The dark web is a hidden part of the internet that requires special software (like Tor) to access and provides anonymity to users.</p>
+
+    <h3>Structure of the Internet:</h3>
+    <ul>
+      <li><strong>Surface Web (10%):</strong> Indexed by search engines, publicly accessible</li>
+      <li><strong>Deep Web (90%):</strong> Not indexed but legitimate (databases, private networks, paywalled content)</li>
+      <li><strong>Dark Web (0.1%):</strong> Intentionally hidden, requires special access</li>
+    </ul>
+
+    <h3>Criminal Activities:</h3>
+    <ul>
+      <li>Sale of stolen data (credit cards, personal information, login credentials)</li>
+      <li>Illegal marketplaces for drugs, weapons, and counterfeit goods</li>
+      <li>Hacking services and malware for hire</li>
+      <li>Exploitation of vulnerable individuals</li>
+      <li>Money laundering through cryptocurrencies</li>
+    </ul>
+
+    <div class="warning-box">
+      <strong>Important:</strong> While the dark web has legitimate uses (privacy protection, whistleblowing, censorship circumvention), it's also a haven for criminal activity. Law enforcement agencies actively monitor dark web activities.
+    </div>
+
+    <h3>Protection Strategies:</h3>
+    <p>Use strong passwords, enable two-factor authentication, keep software updated, use VPNs on public networks, be cautious of suspicious emails, and regularly monitor financial accounts.</p>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+  <button id="nextBtn" onclick="changeSlide(1)">Next →</button>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const totalSlides = slides.length;
+
+  function showSlide(n) {
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (n + totalSlides) % totalSlides;
+    slides[currentSlide].classList.add('active');
+
+    document.getElementById('prevBtn').disabled = currentSlide === 0;
+    document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+  }
+
+  function changeSlide(direction) {
+    showSlide(currentSlide + direction);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft' && currentSlide > 0) changeSlide(-1);
+    if (e.key === 'ArrowRight' && currentSlide < totalSlides - 1) changeSlide(1);
+  });
+
+  showSlide(0);
+</script>
+</body>
+</html>

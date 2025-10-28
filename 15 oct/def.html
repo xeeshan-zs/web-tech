@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>If Statement Example - Number Check</title>
+</head>
+<body>
+<h2>Check if a Number is Positive, Negative, or Zero</h2>
+
+<input type="number" id="numInput" placeholder="Enter a number">
+<button onclick="checkNumber()">Check</button>
+
+<p id="output"></p>
+
+<script>
+    function checkNumber() {
+        let num = Number(document.getElementById("numInput").value);
+        let output = document.getElementById("output");
+
+        if (num > 0) {
+            output.textContent = "The number is positive.";
+            output.style.color = "green";
+        } else if (num < 0) {
+            output.textContent = "The number is negative.";
+            output.style.color = "red";
+        } else {
+            output.textContent = "The number is zero.";
+            output.style.color = "blue";
+        }
+    }
+</script>
+</body>
+</html>

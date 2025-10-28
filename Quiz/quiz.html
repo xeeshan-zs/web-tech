@@ -1,10 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Course Registration</title>
+    <style>
+
+        h1{
+            text-align: center;
+        }
+
+        h2{
+            text-align: center;
+            text-decoration: underline;
+        }
+        .course-detail{
+            margin: 0 auto;
+            width: 80%;
+            text-align: left;
+        }
+
+        .list-of-docs{
+            text-align: start;
+            margin-left: 130px;
+        }
+
+        .student-info{
+            text-align: start;
+            margin: 0 auto;
+            width: 80%;
+        }
+        .course-selection{
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+    </style>
 </head>
 <body>
-$END$
+
+    <h1>University Course Registration System</h1>
+
+    <h2>Course Catalog</h2>
+    <table border="1" class="course-detail">
+        <thead>
+            <tr>
+                <th>Course Code</th>
+                <th>Course Name</th>
+                <th>Instructor</th>
+                <th>Credits</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>CS101</td>
+                <td>Programming Fundamentals</td>
+                <td>Sir Abrar</td>
+                <td>3.0</td>
+            </tr>
+            <tr>
+                <td>MA202</td>
+                <td>Linear Algebra</td>
+                <td>Nadeem</td>
+                <td>4</td>
+            </tr>
+            <tr>
+                <td>CS530</td>
+                <td>Software Engineering</td>
+                <td>Anas Ali</td>
+                <td>3</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Required Documents</h2>
+    <ul class="list-of-docs">
+        <li>Scanned copy of intermediate transcript</li>
+        <li>Passport-sized photograph</li>
+        <li>Domicile</li>
+    </ul>
+
+    <h2>Online Registration Form</h2>
+    <form class="student-info">
+        <fieldset>
+            <legend>Student Information</legend>
+            <label for="name">Name:</label><br>
+            <input type="text" id="name" name="name"><br><br>
+            <label for="student_cnic">Student CNIC:</label><br>
+            <input type="text" id="student_cnic" name="student_cnic"><br><br>
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email"><br><br>
+        </fieldset>
+
+        <fieldset >
+            <legend>Course Selection</legend>
+            <p>Select courses:</p>
+            <div class="course-selection">
+            <input type="checkbox" id="cs101" name="course" value="CS101">
+            <label for="cs101">Programming Fundamentals</label><br>
+            <input type="checkbox" id="ma202" name="course" value="MA202">
+            <label for="ma202">Linear Algebra</label><br>
+            <input type="checkbox" id="BS530" name="course" value="BS530">
+            <label for="BS530">Software Engineering</label><br><br>
+            </div>
+
+            <label for="elective">Choose an elective:</label>
+            <select id="elective" name="elective">
+                <option value="GP321">Graphics Design</option>
+                <option value="DG876">Digital Marketing</option>
+                <option value="ETR749">Entrepreneurship</option>
+            </select>
+        </fieldset>
+        <br>
+        <input type="submit" value="Register">
+    </form>
+
 </body>
 </html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Count Number</title>
+</head>
+<body>
+<h2>Count Number</h2>
+
+<input type="number" id="num" placeholder="Enter a number">
+<button onclick="countTillNumber()">count</button>
+<label id="counted"></label>
+
+<p id="result"></p>
+
+<script>
+    function countTillNumber(){
+        let num = document.getElementById("num").value;
+        let count = 0;
+        for (let i = 0; i <= num; i++) {
+            count++;
+            document.getElementById("counted").innerHTML += i + "<br>";
+        }
+        document.getElementById("result").innerHTML = "Total numbers counted: " + count;
+
+
+    }
+
+
+
+</script>
+
+
+
+
+
+</body>
+</html>
